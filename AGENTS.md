@@ -140,7 +140,8 @@ prerender. If you add tests, you are introducing the first setup — keep it min
   hydration, and pageContext JSON scripts, so their prerendered HTML contains no `<script>`
   tags. `clientRouting: false` is secondary (it only affects navigation mode, not whether
   JS is shipped). Don't remove `clientHooks: false` unless a page gains client-side
-  interactivity.
+  interactivity. The standalone Yandex Metrica counter (`116409028`) is intentionally added
+  globally in `<head>` independently of the Vike client runtime; see `docs/analytics.md`.
 - `nginx/nginx.conf` has a typo in `server_name`: `shop-wiht-me.ru` (should be
   `shop-with-me.ru`).
 - `deploy.sh:Zone.Identifier` files (repo root and `.github/workflows/`) are Windows

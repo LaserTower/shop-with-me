@@ -6,6 +6,23 @@ import logoUrl from "../assets/logo.svg";
 import { Link } from "../components/Link";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <noscript>
+        <div>
+          <img
+            src="https://mc.yandex.ru/watch/116409028"
+            style={{ position: "absolute", left: "-9999px" }}
+            alt=""
+          />
+        </div>
+      </noscript>
+      <LayoutContent>{children}</LayoutContent>
+    </>
+  );
+}
+
+function LayoutContent({ children }: { children: React.ReactNode }) {
   const { urlPathname } = usePageContext();
 
   const isSitePage = ["/", "/overview", "/nutrition", "/specialists", "/fridge"].includes(urlPathname);
